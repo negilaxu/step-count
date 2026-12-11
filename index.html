@@ -27,8 +27,20 @@
         <p>12,000 steps</p>
     </nav>
 
-    <main>Main Content</main>
+    <main>
+        <h1>Today</h1>
+        <svg width="900" height="600"></svg>
 
+        <h1>Last 28 Days</h1>
+        <svg width="900" height="600">
+            <circle cx="60" cy="80" r="50"></circle>
+            <circle cx="180" cy="80" r="40"></circle>
+            <circle cx="300" cy="80" r="60"></circle>
+        </svg>
+    </main>
 
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="./js/data.js"></script>
+    <script src="./js/today.js"></script>
 </body>
 </html>
