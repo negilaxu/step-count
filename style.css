@@ -49,3 +49,17 @@ h2 {
 p {
     font-size: 24px;
 }
+
+rect {
+    fill: var(--primary-orange);
+}
+
+circle {
+    fill: var(--primary-blue);
+}
+
+text {
+    fill: var(--secondary-orange);
+    text-anchor: middle;
+    font-size: 14px;
+}
