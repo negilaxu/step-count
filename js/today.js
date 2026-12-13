@@ -14,6 +14,14 @@ const todayGroups = todaySvg
 todayGroups
     .append("rect")
     .attr("x", 0)
+    .attr("y", 0)
+    .attr("width", 24)
+    .attr("height", 140)
+    .attr("class", "transparent");
+
+todayGroups
+    .append("rect")
+    .attr("x", 0)
     .attr("y", (d, i) => {
         return 120;
     })
@@ -34,6 +42,7 @@ todayGroups
     .append("text")
     .attr("x", 12)
     .attr("y", 140)
+    .attr("class", "hours")
     .text((d, i) => {
         return i;
     });
@@ -44,6 +53,7 @@ todayGroups
     .attr("y", (d, i) => {
         return 110 - barScale(d);
     })
+    .attr("class", "steps")
     .text((d, i) => {
         return d;
     });
