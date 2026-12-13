@@ -11,9 +11,17 @@ todaySvg
         return i * 36;
     })
     .attr("y", (d, i) => {
-        return 112 - barScale(d);
+        return 112;
     })
     .attr("width", 24)
+    .attr("height", 0)
+    .transition()
+    .delay((d, i) => {
+        return i * 20;
+    })
+    .attr("y", (d, i) => {
+        return 112 - barScale(d);
+    })
     .attr("height", (d, i) => {
         return barScale(d);
     });
