@@ -65,6 +65,10 @@ rect {
 
 circle.actual {
     fill: var(--primary-blue);
+
+    &:hover {
+        fill: var(--primary-orange);
+    }
 }
 
 circle.ring {
@@ -83,8 +87,21 @@ text {
         opacity: 0;
         transition: opacity 0.25s;
     }
+
+    &.day {
+        opacity: 1;
+        transition: opacity 0.25s;
+    }
 }
 
 g:hover text.steps {
     opacity: 1;
+}
+
+g:hover text.day {
+    opacity: 0;
+}
+
+svg.month text {
+    fill: var(--primary-blue);
 }
