@@ -65,6 +65,7 @@ rect {
 
 circle.actual {
     fill: var(--primary-blue);
+    transition: fill 0.5s;
 
     &:hover {
         fill: var(--primary-orange);
