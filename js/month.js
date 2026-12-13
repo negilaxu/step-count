@@ -13,6 +13,13 @@ monthSvg
     .attr("cy", (d, i) => {
         return Math.floor(i / 7) * 100 + 60;
     })
+    .attr("r", 0)
+    .transition()
+    .duration(1000)
+    .delay((d, i) => {
+        return i * 20 + 500;
+    })
+    .ease(d3.easeQuadInOut)
     .attr("r", (d, i) => {
         return radiusScale(d);
-    })
+    });
