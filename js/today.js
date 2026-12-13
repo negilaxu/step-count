@@ -2,16 +2,20 @@ const todaySvg = d3.select("svg.today");
 
 const barScale = d3.scaleLinear().domain([0, 2500]).range([1, 112]);
 
-todaySvg
-    .selectAll("rect")
+const todayGroups = todaySvg
+    .selectAll("g")
     .data(todayData)
     .enter()
+    .append("g")
+    .attr("transform", (d, i) => {
+        return "translate(" + i * 36 + ", 0)";
+    });
+
+todayGroups
     .append("rect")
-    .attr("x", (d, i) => {
-        return i * 36;
-    })
+    .attr("x", 0)
     .attr("y", (d, i) => {
-        return 112;
+        return 120;
     })
     .attr("width", 24)
     .attr("height", 0)
@@ -20,19 +24,26 @@ todaySvg
         return i * 20;
     })
     .attr("y", (d, i) => {
-        return 112 - barScale(d);
+        return 120 - barScale(d);
     })
     .attr("height", (d, i) => {
         return barScale(d);
     });
 
-todaySvg
-    .selectAll("text")
-    .data(todayData)
-    .enter()
+todayGroups
     .append("text")
-    .attr("x", (d, i) => { return i * 36 + 12 })
-    .attr("y", 130)
+    .attr("x", 12)
+    .attr("y", 140)
     .text((d, i) => {
-        return i
+        return i;
+    });
+
+todayGroups
+    .append("text")
+    .attr("x", 12)
+    .attr("y", (d, i) => {
+        return 110 - barScale(d);
     })
+    .text((d, i) => {
+        return d;
+    });
