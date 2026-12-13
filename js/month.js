@@ -2,18 +2,37 @@ const monthSvg = d3.select("svg.month");
 
 const radiusScale = d3.scaleSqrt().domain([0, 30000]).range([0, 50]);
 
-monthSvg
-    .selectAll("circle")
+const monthGroups = monthSvg
+    .selectAll("g")
     .data(monthData)
     .enter()
+    .append("g")
+    .attr("transform", (d, i) => {
+        const x = (i % 7) * 125 + 60;
+        const y = Math.floor(i / 7) * 150 + 60;
+        return `translate(${x}, ${y})`;
+    });
+
+monthGroups
     .append("circle")
-    .attr("cx", (d, i) => {
-        return (i % 7) * 120 + 60;
-    })
-    .attr("cy", (d, i) => {
-        return Math.floor(i / 7) * 100 + 60;
-    })
-    .attr("r", 0)
+    .attr("cx", 0)
+    .attr("cy", 0)
+    .attr("r", radiusScale(10000))
+    .attr("class", "ring");
+
+monthGroups
+    .append("circle")
+    .attr("cx", 0)
+    .attr("cy", 0)
+    .attr("r", radiusScale(20000))
+    .attr("class", "ring");
+
+monthGroups
+    .append("circle")
+    .attr("cx", 0)
+    .attr("cy", 0)
+    .attr("r", 10)
+    .attr("class", "actual")
     .transition()
     .duration(1000)
     .delay((d, i) => {

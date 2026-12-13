@@ -63,8 +63,15 @@ rect {
     }
 }
 
-circle {
+circle.actual {
     fill: var(--primary-blue);
+}
+
+circle.ring {
+    fill: none;
+    stroke: var(--secondary-blue);
+    stroke-width: 2px;
+    opacity: 0.25;
 }
 
 text {
