@@ -30,7 +30,22 @@ nav {
 }
 
 main {
+    min-width: 0;
     padding: 48px;
+}
+
+svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+svg.today {
+    max-height: 200px;
+}
+
+svg.month {
+    max-height: 600px;
 }
 
 h1 {
@@ -105,4 +120,65 @@ g:hover text.day {
 
 svg.month text {
     fill: var(--primary-blue);
+}
+
+@media (min-width: 1440px) {
+    body {
+        grid-template-columns: 360px minmax(0, 1fr);
+    }
+
+    nav {
+        padding: 64px;
+    }
+
+    main {
+        max-width: 1120px;
+        width: 100%;
+        margin-inline: auto;
+        padding: 64px;
+    }
+}
+
+@media (max-width: 1023px) {
+    body {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+
+    nav,
+    main {
+        padding: 32px;
+    }
+}
+
+@media (max-width: 767px) {
+    body {
+        display: block;
+    }
+
+    nav {
+        padding: 24px;
+    }
+
+    main {
+        padding: 24px;
+        overflow: hidden;
+    }
+
+    h1 {
+        margin-bottom: 16px;
+    }
+
+    h2 {
+        margin-top: 16px;
+    }
+
+    svg.today {
+        max-height: none;
+        min-height: 120px;
+    }
+
+    svg.month {
+        max-height: none;
+        min-height: 320px;
+    }
 }
